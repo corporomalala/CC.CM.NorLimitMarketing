@@ -88,3 +88,8 @@ img{max-width:100%;display:block}
 	.foot .ci{display:flex;align-items:flex-start;gap:8px}
 	.foot .ci .ic{margin-top:.28em;color:var(--navy)}
 /*** END COMPONENTS ***/
+
+
+/*** CSS-HACKS ***/
+.post h3 { font-weight: bold !important; }
+/*** END CSS-HACKS ***/

@@ -1,0 +1,144 @@
+---
+layout: version1
+---
+<main>
+	{% include components/v1Menu.html %}
+
+
+ <section class="shero">
+  <div class="wrap">
+     <span class="tagnote">Service Page</span>
+   <h1>{{ page.title }}</h1>
+   <p class="lead">{{ page.titleText }}</p>
+   <div class="btns"><a class="btn-nav" href="#">Book A Marketing Consultation</a><!--<a class="btn-line" href="#subservices">Explore Sub-Services</a>--></div>
+  </div>
+ </section>
+
+ <section class="sec" id="subservices">
+  <div class="wrap">
+   <div class="subs">{% for data in page.subServices %}
+	<article class="subcard"><div class="sub-h"><span class="sub-n">0{{ forloop.index }}</span><h3>{{ data.title }}</h3></div><div class="sub-b"><p>{{ data.text }}</p><h4>What's included</h4><ul class="ticks">{% for dataI in data.points %}<li>{{ dataI }}</li>{% endfor %}</ul></div></article>{% endfor %}
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="case-study">
+  <div class="wrap">
+   <p class="eyebrow">Case study</p>
+   <h2>How This Service Works In Practice</h2>
+   <p class="sub">A look at how a project like this comes together, from the first conversation to the final review.</p>
+   <div class="case">
+    <div class="cwall">{% for data in page.caseStudyImages %}
+		<img src="" style="background-image:url('{{ data }}');" loading="lazy" />{% endfor %}
+	</div>
+    <div class="cb">
+     <span class="tagnote">{{ page.caseStudyClient[1] }}</span>
+     <h3>Client: {{ page.caseStudyClient[0] }}</h3>
+     <div class="cs-grid"><div class="cs-card"><h4>The challenge</h4><p>{{ page.caseStudyChallenge }}</p></div><div class="cs-card"><h4>What we did</h4><p>{{ page.caseStudyDeeds }}</p></div><div class="cs-card"><h4>The outcome</h4><p>{{ page.caseStudyOutcome }}</p></div></div>
+     <div class="chips">{% for data in page.caseStudyKeywords %}<span>{{ data }}</span>{% endfor %}</div>
+	 
+  <a class="btn-nav" href="tel:+27670359670" style="position: relative;">Discuss A Similar Project: +27 (0)67 035 9670 <span style="position: absolute; top: -12px; right: 1px; padding: .2em 1em; border-radius: 4em; background-color: red;">Free Quote</span></a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="faq">
+  <div class="wrap">
+   <p class="eyebrow">FAQ</p>
+   <h2>Frequently Asked Questions</h2>
+   <p class="sub">Quick answers about marketing strategy and how we work. Can&rsquo;t find yours? Get in touch.</p>
+   <div class="faq">{% for i in (1..2) %}
+		<div class="faqcol">{% for data in page.faq %}{% assign vFAQcol = forloop.length | divided_by: 2 %}
+			{% if i == 1 and forloop.index <= vFAQcol %}<details{% if forloop.first %} open{% endif %}><summary>{{ data.q }}</summary><p>{{ data.a }}</p></details>{% endif %}
+			{% if i == 2 and forloop.index > vFAQcol %}<details><summary>{{ data.q }}</summary><p>{{ data.a }}</p></details>{% endif %}{% endfor %}
+		</div>
+	{% endfor %}
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <div class="wrap">
+   <p class="eyebrow">More from Nor Limit</p>
+   <h2>Explore Our Other Services</h2>
+   
+   <div class="cards">
+    <article class="post"><article class="b"><h3>Events & Brand Experiences</h3><p>Create experiences your audience will remember, from corporate events and product launches to exhibitions and customer activations.</p><a class="more" href="events.html">Explore Service</a></article></article>
+    <article class="post"><article class="b"><h3>Sales Enablement & Trade Marketing</h3><p>Give your sales team the tools to communicate value with presentations, marketing collateral, product information and trade marketing.</p><a class="more" href="sales-enablement.html">Explore Service</a></article></article>
+    <article class="post"><article class="b"><h3>Brand Activation & Sponsorship</h3><p>Turn brand visibility into meaningful engagement through brand activations, sponsorships, promotional campaigns and partnerships.</p><a class="more" href="brand-activation.html">Explore Service</a></article></article>
+    <article class="post"><article class="b"><h3>Digital Marketing & Communication</h3><p>Build a more connected marketing presence with digital marketing planning, social media strategy, email marketing and content planning.</p><a class="more" href="digital-marketing.html">Explore Service</a></article></article>
+    <article class="post"><article class="b"><h3>Marketing Project & Campaign Management</h3><p>Keep your marketing projects moving forward by coordinating timelines, suppliers, stakeholders, budgets and deliverables.</p><a class="more" href="project-management.html">Explore Service</a></article></article>
+   </div>
+  </div>
+ </section>
+
+
+	{% include components/v1Footer.html %}
+
+</main>
+
+
+<script>
+(function(){
+ var btn=document.querySelector('.nav-toggle'),menu=document.getElementById('site-menu');
+ if(!btn||!menu)return;
+ function set(open){
+  menu.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open);
+  btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+ }
+ btn.addEventListener('click',function(){set(!menu.classList.contains('open'))});
+ menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+ window.addEventListener('resize',function(){if(window.innerWidth>980)set(false)});
+})();
+
+(function(){
+ var form=document.getElementById('quote');
+ if(!form)return;
+ document.querySelectorAll('[data-sub]').forEach(function(a){
+  a.addEventListener('click',function(){var sel=form.querySelector('[name="sub"]');if(sel)sel.value=a.getAttribute('data-sub');});
+ });
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg=form.querySelector('.qmsg');
+  if(!form.checkValidity()){form.reportValidity();return;}
+  var lines=[],seen={};
+  new FormData(form).forEach(function(v,k){
+   if(!v)return;
+   var label=(form.querySelector('[name="'+k+'"]').closest('label,fieldset')||{}).textContent||k;
+   label=(form.querySelector('[name="'+k+'"]').closest('fieldset')?form.querySelector('[name="'+k+'"]').closest('fieldset').querySelector('legend').textContent:(form.querySelector('[name="'+k+'"]').closest('label').querySelector('span').textContent));
+   if(seen[k]!==undefined){lines[seen[k]]+=', '+v;}else{seen[k]=lines.length;lines.push(label+': '+v);}
+  });
+  var subject='Quote request: '+form.getAttribute('data-service');
+  // To send without an email app, replace the next line with a fetch() POST to your form service (e.g. Formspree).
+  window.location.href='mailto:norlimitmarketing@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join(String.fromCharCode(10)));
+  msg.textContent='Thank you. Your email app should open with your request ready to send.';
+ });
+})();
+
+(function(){
+ var S=[['marketing.html','Marketing & Strategy Implementation'],['events.html','Events & Brand Experiences'],['sales-enablement.html','Sales Enablement & Trade Marketing'],['brand-activation.html','Brand Activation & Sponsorship'],['digital-marketing.html','Digital Marketing & Communication'],['project-management.html','Marketing Project & Campaign Management']];
+ var cur=document.querySelector('a[aria-current="page"]');
+ var lists=[];
+ function closeAll(except){lists.forEach(function(x){if(x.ul!==except){x.ul.classList.remove('open');x.btn.setAttribute('aria-expanded','false');}});}
+ document.querySelectorAll('.btn-nav.is-menu').forEach(function(btn){
+  // "other" services = everything except the service this button sits next to (or the page you are on); no neighbour = all services
+  var own=btn.parentNode.querySelector('.btn-nav:not(.is-menu)');
+  var skip=own?own.getAttribute('href'):(cur?cur.getAttribute('href'):'');
+  var wrap=document.createElement('span');wrap.className='ddw';
+  btn.parentNode.insertBefore(wrap,btn);wrap.appendChild(btn);
+  var ul=document.createElement('ul');ul.className='mlist';
+  S.forEach(function(x){if(x[0]===skip)return;var li=document.createElement('li'),a=document.createElement('a');a.href=x[0];a.textContent=x[1];li.appendChild(a);ul.appendChild(li);});
+  wrap.appendChild(ul);
+  btn.setAttribute('role','button');btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');btn.tabIndex=0;
+  lists.push({btn:btn,ul:ul});
+  function toggle(e){e.preventDefault();var open=!ul.classList.contains('open');closeAll(ul);ul.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);}
+  btn.addEventListener('click',toggle);
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')toggle(e);});
+ });
+ document.addEventListener('click',function(e){if(!e.target.closest('.ddw'))closeAll();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>

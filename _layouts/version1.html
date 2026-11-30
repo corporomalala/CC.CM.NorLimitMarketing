@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		
+		<title>Nor Limit Marketing | Marketing Consultancy Agency</title>
+		
+		<link rel="stylesheet" href="/assets/stylesheets/norlimitmarketing-dot-com_version1.css" />
+		<link rel="stylesheet" href="/assets/stylesheets/norlimitmarketing-dot-com_{{ page.layout }}.css" />
+		
+		
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+		
+		{% if page.url contains "/services/" %}
+		<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you create the marketing strategy or help carry it out?", "acceptedAnswer": {"@type": "Answer", "text": "Both. We can develop the strategy and plan, support implementation, or step in at the stage you need."}}, {"@type": "Question", "name": "Can you review what we are already doing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A marketing audit looks at current activity, identifies opportunities for improvement and sets out practical next steps."}}, {"@type": "Question", "name": "How do we get started?", "acceptedAnswer": {"@type": "Answer", "text": "Book a consultation. We will talk through what you are trying to achieve and agree a practical way forward."}}, {"@type": "Question", "name": "Do you work within a set budget?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We plan around the budget you agree with us and keep spend and resources in view throughout."}}, {"@type": "Question", "name": "How long does a project take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on scope. Timelines, deliverables and responsibilities are agreed at the planning stage."}}, {"@type": "Question", "name": "Where are you based?", "acceptedAnswer": {"@type": "Answer", "text": "Johannesburg, South Africa. Get in touch to discuss your project and where it is taking place."}}]}</script>
+		{% endif %}
+	</head>
+	<body>
+		{{ content }}
+	</body>
+</html>

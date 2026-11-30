@@ -1,0 +1,7 @@
+collections:
+  draft-nov30:
+    output: true
+    permalink: /draft-nov30/:path/
+  version1:
+    output: true
+    permalink: /:path/

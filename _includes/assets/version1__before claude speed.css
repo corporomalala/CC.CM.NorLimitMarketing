@@ -1,0 +1,51 @@
+/*** COLORS ***/
+.ctaBar,
+.u-btn { background-color: blue; }
+
+.u-btn span { background-color: #AAA; }
+
+.ctaBar, .ctaBar *,
+.u-btn { color: white; }
+/*** END COLORS ***/
+
+/*** UTILITIES ***/
+	/*** .u-btn ***/
+	.u-btn {
+		position: relative;
+		padding: 1em;
+	}
+	.u-btn span {
+		position: absolute; top: -1.2em; right: 0;
+		padding: .4em .7em;
+		border-radius: 4em;
+	}
+/*** END UTILITIES ***/
+
+/*** COMPONENTS ***/
+	/*** .ctaBar ***/
+	.ctaBar_dock,
+	.ctaBar ul { display: flex; }
+	.ctaBar_dock { align-items: center; }
+	
+	.ctaBar ul a {// text-indent: -9999px; }
+	
+	/*** .menu ***/
+	.menu_dock,
+	.menu ul { display: flex; }
+	.menu_dock,
+	.menu ul { align-items: center; }
+	
+	.menu ul li {
+		padding: 1em;
+	}
+	
+/*** END COMPONENTS ***/
+
+/*** CSS TOOLS ***/
+.CSSmidWrap {
+	max-width: 79em;
+	padding: 1em;
+	margin: auto;
+}
+.CSSspacer { flex: 1; }
+/*** END CSS TOOLS ***/

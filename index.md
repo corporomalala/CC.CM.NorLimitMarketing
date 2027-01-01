@@ -1,3 +1,4 @@
 ---
+layout: web3
+permalink: /
 ---
-<script>window.location.replace("/draft-nov30/");</script>

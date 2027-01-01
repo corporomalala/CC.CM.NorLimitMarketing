@@ -1,0 +1,133 @@
+/*
+Theme Name: NorLimitMarketing
+Theme URI: 
+Description: NorLimitMarketing
+Version: 1.0
+Author: Madam Ella Malala | https://linkedin.com/in/MadamEllaMalala/
+*/
+
+
+#iubenda-cs-banner {
+    bottom: 0!important;
+    right: 0!important;
+    position: fixed!important;
+    width: 100%!important;
+    z-index: 998!important;
+    margin: auto!important;
+    border-radius: 14px!important;
+    transform: translateY(100%)!important;
+    transition:transform 0.5s ease-in-out 4s!important;
+}
+@media (min-width: 768px) {
+    #iubenda-cs-banner {
+        width: calc(100% - var(--padding-container) * 1 - 1px)!important;
+    
+    }
+}
+
+
+.website-loaded #iubenda-cs-banner {
+    transform: translateY(0%)!important;
+}
+
+.iubenda-cs-content {
+    display: block;
+    margin: 0 auto;
+    padding: 20px;
+    width: auto;
+    font-size: 14px;
+        background-color: rgba(var(--bs-body-bg-rgb), 0.8);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-top:1px solid #fff;
+    color: #fff;
+}
+
+.iubenda-banner-content {
+    width: 100%;
+}
+
+#iubenda-cs-title {
+    font-size:18px!important;
+    margin-bottom: 10px;
+    font-weight:400
+}
+#iubenda-cs-title:after {
+    content:':'
+}
+
+@media (min-width: 768px) {
+    .iubenda-banner-content {
+        display:flex;
+        gap:10px;
+    }
+    #iubenda-cs-title {
+        margin-bottom: 0;
+    }
+}
+
+
+#iubenda-cs-paragraph {
+    flex:1;
+    padding-right: 40px;
+}
+#iubenda-cs-paragraph br{
+    display:none
+}
+
+.iubenda-cs-rationale {
+    position: relative;
+    margin: 0 auto
+}
+
+.iubenda-banner-content>p {
+    line-height: 1.5
+}
+
+.iubenda-cs-close-btn {
+    margin: 0;
+    color: transparent;
+    text-decoration: none;
+    font-size: 21px;
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    border: none;
+    background: transparent;
+    height: 60px;
+    width: 50px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='56' height='57' viewBox='0 0 56 57' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath d='M32.5 28.5L54.9 6.00003C56.1 4.80003 56.1 2.90002 54.9 1.80002C53.7 0.600024 51.8 0.600024 50.7 1.80002L28.3 24.3L5.8 1.80002C4.6 0.600024 2.7 0.600024 1.6 1.80002C0.399997 3.00002 0.399997 4.90003 1.6 6.00003L24 28.5L1.6 51C0.399997 52.2 0.399997 54.1 1.6 55.2C2.2 55.8 3 56.1 3.7 56.1C4.4 56.1 5.2 55.8 5.8 55.2L28.3 32.7L50.8 55.2C51.4 55.8 52.2 56.1 52.9 56.1C53.6 56.1 54.4 55.8 55 55.2C56.2 54 56.2 52.1 55 51L32.5 28.5Z' fill='white'/%3E %3C/svg%3E ");
+    background-size: 30%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.iubenda-cs-cookie-policy-lnk {
+    text-decoration: none;
+    color: #fff!important;
+    font-size: 14px;
+    font-weight: 500;
+    position:relative
+}
+.iubenda-cs-cookie-policy-lnk:after {
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: #fff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform .3s;
+}
+.iubenda-cs-cookie-policy-lnk:hover:after { 
+    transform: scaleX(0);
+    transform-origin: right;
+}
+
+.slider-services.sliderCSS:after {
+    content: 'flickity';
+    display: none;
+}

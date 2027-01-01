@@ -2,6 +2,6 @@ collections:
   draft-nov30:
     output: true
     permalink: /draft-nov30/:path/
-  version1:
+  web3:
     output: true
-    permalink: /:path/
+    permalink: /web3/:path/
